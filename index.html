@@ -5,54 +5,217 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Retinue Creator Program</title>
 <meta name="description" content="Share a Retinue app with your followers. They get 30 days free; you earn 40% of the net subscription revenue for 12 months.">
+<meta property="og:title" content="Retinue Creator Program">
+<meta property="og:description" content="Your followers get 30 days free. You earn 40% of net subscription revenue for 12 months. No cost, no contract.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#F6F7F9; --card:#FFFFFF; --ink:#141A22; --muted:#4A5563; --brand:#1F4E8C; --line:#E2E6EC; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0E141B; --card:#17202B; --ink:#EEF2F6; --muted:#AEB8C4; --brand:#8FB6EE; --line:#2A3644; } }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:560px; margin:0 auto; padding:32px 16px 48px; }
-  .mark { font-weight:700; letter-spacing:.02em; color:var(--brand); font-size:14px; text-transform:uppercase; }
-  h1 { font-size:28px; line-height:1.2; margin:8px 0 12px; }
-  p.lead { color:var(--muted); margin:0 0 24px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
-  .card h2 { font-size:18px; margin:0 0 4px; }
-  .card p { margin:0; color:var(--muted); }
-  .join { display:block; text-align:center; background:var(--brand); color:#fff; text-decoration:none; font-weight:600;
-          font-size:18px; padding:16px; border-radius:14px; margin:24px 0 8px; min-height:48px; }
-  @media (prefers-color-scheme: dark) { .join { color:#0E141B; } }
-  .small { font-size:14px; color:var(--muted); }
-  ul { padding-left:20px; margin:8px 0 0; color:var(--muted); }
-  a { color:var(--brand); }
+  :root{
+    --bg:#ffffff; --bg-2:#f6f8fa; --ink:#0d1117; --muted:#59636e; --line:#d1d9e0;
+    --brand:#0969da; --brand-ink:#ffffff; --brand-soft:#ddf4ff; --ok:#1a7f37; --ok-soft:#dafbe1;
+    --shadow:0 1px 0 rgba(31,35,40,.04),0 8px 24px rgba(140,149,159,.18);
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#0d1117; --bg-2:#151b23; --ink:#f0f6fc; --muted:#9198a1; --line:#3d444d;
+    --brand:#4493f8; --brand-ink:#0d1117; --brand-soft:#0c2d6b; --ok:#3fb950; --ok-soft:#0f3d1f;
+    --shadow:0 8px 24px rgba(1,4,9,.6);
+  }}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink)}
+  .logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#0969da,#8250df);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border-radius:10px;padding:0 20px;height:44px;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn:hover{text-decoration:none}
+  .btn-primary{background:var(--brand);color:var(--brand-ink)} .btn-primary:hover{filter:brightness(1.08)}
+  .btn-ghost{background:var(--bg-2);color:var(--ink);border-color:var(--line)}
+  .btn-lg{height:54px;padding:0 28px;font-size:17px;border-radius:12px}
+
+  .hero{padding:72px 0 56px;text-align:center;background:radial-gradient(800px 360px at 50% -80px,var(--brand-soft),transparent 70%)}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:6px 12px;margin-bottom:20px}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+  h1{font-size:clamp(32px,6vw,56px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:0 auto 18px;max-width:780px}
+  h1 span{background:linear-gradient(90deg,#0969da,#8250df);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:620px;margin:0 auto 32px}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:var(--shadow);max-width:760px;margin:48px auto 0;overflow:hidden}
+  .stat{padding:22px 16px;text-align:center}
+  .stat+.stat{border-left:1px solid var(--line)}
+  .stat b{display:block;font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;font-weight:800}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  section{padding:64px 0}
+  section.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);margin:0 0 8px}
+  h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.025em;line-height:1.15;margin:0 0 12px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 36px;max-width:620px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .card h3{font-size:18px;margin:14px 0 6px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .icon{width:40px;height:40px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+  .icon svg{width:22px;height:22px}
+  .num{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--bg-2)}
+
+  .app{display:flex;gap:20px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+  .app-icon{flex:none;width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#1a7f37,#0969da);display:grid;place-items:center;color:#fff}
+  .app-icon svg{width:32px;height:32px}
+  .app h3{margin:0 0 4px;font-size:19px}
+  .app p{margin:0;color:var(--muted);font-size:15px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .app .btn{margin-left:auto}
+
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;line-height:1;color:var(--muted);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin:10px 0 0;max-width:720px}
+  .faq{max-width:760px}
+
+  .final{text-align:center;padding:72px 0}
+  .final .card{max-width:760px;margin:0 auto;padding:48px 24px;background:linear-gradient(135deg,var(--brand-soft),var(--bg) 70%);box-shadow:var(--shadow)}
+  .note{font-size:14px;color:var(--muted);margin-top:16px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding:48px 0 40px}
+    section{padding:48px 0}
+    .stat{padding:18px 6px}
+    .stat b{font-size:21px}
+    .stat span{font-size:12.5px;display:block;line-height:1.35;margin-top:4px}
+    .app{flex-direction:column;align-items:flex-start}
+    .app .btn{margin-left:0;width:100%}
+    .btn-lg{width:100%}
+    header .btn{height:38px;padding:0 14px;font-size:14px}
+  }
 </style>
 </head>
 <body>
+
+<header>
+  <div class="wrap">
+    <div class="logo"><div class="logo-mark">R</div>Retinue <span style="font-weight:500;color:var(--muted)">Creators</span></div>
+    <a class="btn btn-primary" href="https://partners.167-86-112-90.sslip.io/join">Join</a>
+  </div>
+</header>
+
 <main>
-  <div class="mark">Retinue</div>
-  <h1>Share an app your followers can use. Earn from every subscriber.</h1>
-  <p class="lead">Retinue makes small Android apps for people with one specific job to do, like rideshare drivers checking their pay.</p>
-
-  <div class="card">
-    <h2>Your followers get 30 days free</h2>
-    <p>Your Google Play link or your code opens a 30-day free trial in Google Play for anyone who never subscribed. They can cancel any time in Google Play.</p>
-  </div>
-  <div class="card">
-    <h2>You earn 40% for 12 months</h2>
-    <p>40% of the net subscription revenue (what Google pays us after its fee and refunds) on every subscriber you bring, for 12 months. Plus $25 when 10 of your subscribers are paying and $100 when 50 are.</p>
-  </div>
-  <div class="card">
-    <h2>No cost, no contract</h2>
-    <p>No call, no exclusivity, no posting quota. Paid on the 25th of each month by US bank transfer (ACH) after a 14-day hold, once your balance reaches $10.</p>
-  </div>
-
-  <a class="join" href="https://partners.167-86-112-90.sslip.io/join">Join the program</a>
-  <p class="small">Every post that mentions an app must say it is an ad ("#ad" or "Paid partnership"), as the US FTC requires.</p>
-
-  <div class="card">
-    <h2>Apps you can share</h2>
-    <ul><li>Floor Check by Retinue: rideshare drivers in Seattle and Washington State, New York City and Minnesota check each trip against the published minimum pay.</li></ul>
+  <div class="hero">
+    <div class="wrap">
+      <div class="pill"><i></i>Now accepting creators</div>
+      <h1>Share an app your followers can use. <span>Earn from every subscriber.</span></h1>
+      <p class="lead">Retinue makes small Android apps for people with one specific job to do, like rideshare drivers checking their pay.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="https://partners.167-86-112-90.sslip.io/join">Join the program</a>
+        <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>30 days</b><span>free for your followers</span></div>
+        <div class="stat"><b>40%</b><span>of net revenue to you</span></div>
+        <div class="stat"><b>12 months</b><span>on every subscriber</span></div>
+      </div>
+    </div>
   </div>
 
-  <p class="small">Paid by Wao App Studios (BN 9804636), Lagos, Nigeria, trading as Retinue. The full offer and terms are on the sign-up page.</p>
+  <section id="how" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">The offer</p>
+      <h2>What you and your followers get</h2>
+      <p class="sub">Your followers try the app free for 30 days, and you earn a share of every subscription they keep paying for.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+          <h3>Your followers get 30 days free</h3>
+          <p>Your Google Play link or your code opens a 30-day free trial in Google Play for anyone who never subscribed. They can cancel any time in Google Play.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+          <h3>You earn 40% for 12 months</h3>
+          <p>40% of the net subscription revenue (what Google pays us after its fee and refunds) on every subscriber you bring, for 12 months. Plus $25 when 10 of your subscribers are paying and $100 when 50 are.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>No cost, no contract</h3>
+          <p>No call, no exclusivity, no posting quota. Paid on the 25th of each month by US bank transfer (ACH) after a 14-day hold, once your balance reaches $10.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Getting started</p>
+      <h2>How it works</h2>
+      
+      <div class="grid">
+        <div class="card"><div class="num">1</div><h3>Join</h3><p>Sign up on the partner page. You get your own code and Google Play link.</p></div>
+        <div class="card"><div class="num">2</div><h3>Share</h3><p>Mention the app in a post, video or bio the way you normally would. Mark it "#ad" or "Paid partnership".</p></div>
+        <div class="card"><div class="num">3</div><h3>Get paid</h3><p>Earn 40% of net revenue on every subscriber you bring, paid monthly on the 25th.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Apps you can share</p>
+      <h2>Floor Check is the first app</h2>
+      <p class="sub">It suits creators who post about rideshare driving and driver pay.</p>
+      <div class="app">
+        <div class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5L5 17z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M12 3v3"/></svg></div>
+        <div>
+          <h3>Floor Check by Retinue</h3>
+          <p>Rideshare drivers in Seattle and Washington State, New York City and Minnesota check each trip against the published minimum pay.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">Rideshare drivers</span><span class="tag">WA · NYC · MN</span></div>
+        </div>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.retinue.floorcheck">View on Google Play</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <p class="eyebrow">Questions</p>
+      <h2>Common questions</h2>
+      <details><summary>What does "net revenue" mean?</summary><p>What Google pays us after its fee and refunds. You earn 40% of that on every subscriber you bring, for 12 months.</p></details>
+      <details><summary>When and how am I paid?</summary><p>On the 25th of each month by US bank transfer (ACH), after a 14-day hold, once your balance reaches $10.</p></details>
+      <details><summary>Do I have to post a set amount?</summary><p>No. There is no posting quota, no call, no contract and no exclusivity.</p></details>
+      <details><summary>Do I need to label my posts?</summary><p>Yes. Every post that mentions an app must say it is an ad ("#ad" or "Paid partnership"), as the US FTC requires.</p></details>
+      <details><summary>Where are the full terms?</summary><p>The full offer and terms are on the sign-up page.</p></details>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap">
+      <div class="card">
+        <h2>Join the Retinue creator program</h2>
+        <p class="sub" style="margin:0 auto 28px">No cost to join. Your followers get 30 days free.</p>
+        <a class="btn btn-primary btn-lg" href="https://partners.167-86-112-90.sslip.io/join">Join the program</a>
+        <p class="note">Every post that mentions an app must say it is an ad ("#ad" or "Paid partnership"), as the US FTC requires.</p>
+      </div>
+    </div>
+  </div>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Retinue</div>
+    <div>Paid by Wao App Studios (BN 9804636), Lagos, Nigeria, trading as Retinue.</div>
+  </div>
+</footer>
+
 </body>
 </html>
